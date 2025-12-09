@@ -1,0 +1,71 @@
+body {
+    background-color: $bg-dark;
+    color: $text-main;
+    font-family: $font-family;
+    background-image: url('/background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.glass-container {
+    background: $glass-bg;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid $glass-border;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.navbar {
+    background: rgba(5, 5, 16, 0.7) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid $glass-border;
+    padding: 1rem 0;
+
+    .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: $primary-neon !important;
+        text-transform: uppercase;
+        text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    }
+
+    .nav-link {
+        color: rgba(255, 255, 255, 0.7) !important;
+        transition: all 0.3s ease;
+        position: relative;
+
+        &:hover,
+        &.active {
+            color: white !important;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+
+            &::after {
+                width: 100%;
+            }
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, $primary-neon, $secondary-neon);
+            transition: width 0.3s ease;
+        }
+    }
+}
